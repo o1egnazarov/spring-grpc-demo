@@ -1,0 +1,15 @@
+cloud:
+  eureka-host: localhost
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: http://${cloud.eureka-host}:8761/eureka/
+
+grpc:
+  client:
+    courier-service:
+      address: discovery:///courier-service
+      negotiationType: plaintext
+      enable-keep-alive: true

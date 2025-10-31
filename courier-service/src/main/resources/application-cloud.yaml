@@ -1,0 +1,12 @@
+cloud:
+  eureka-host: localhost
+
+grpc:
+  server:
+    port: 0
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: http://${cloud.eureka-host}:8761/eureka/

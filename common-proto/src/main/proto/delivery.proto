@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package ru.noleg.delivery;
+
+// OrderService rpc methods
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrderStatus (GetOrderStatusRequest) returns (GetOrderStatusResponse);
+}
+
+message CreateOrderRequest {
+  string user_id = 1;
+  string address = 2;
+  repeated string items = 3;
+}
+
+message CreateOrderResponse {
+  string order_id = 1;
+  string assigned_courier_id = 2;
+}
+
+message GetOrderStatusRequest {
+  string order_id = 1;
+}
+
+message GetOrderStatusResponse {
+  string status = 1; // CREATED, PICKED_UP, DELIVERING, COMPLETED
+}
+
+
+// CourierService rpc methods
+service CourierService {
+  rpc AssignCourier (AssignCourierRequest) returns (AssignCourierResponse);
+  rpc ReportLocations (stream CourierLocation) returns (ReportSummary);
+}
+
+message AssignCourierRequest {
+  string order_id = 1;
+}
+
+message AssignCourierResponse {
+  string courier_id = 1;
+  string courier_name = 2;
+}
+
+message ReportSummary {
+  int32 total_points_sent = 1;
+}
+
+
+// TrackingService rpc methods
+service TrackingService {
+  rpc StreamCourierLocation (StreamCourierLocationRequest) returns (stream CourierLocation);
+}
+
+message StreamCourierLocationRequest {
+  string order_id = 1;
+}
+
+message CourierLocation {
+  string courier_id = 1;
+  double latitude = 2;
+  double longitude = 3;
+  int64 timestamp = 4;
+}
